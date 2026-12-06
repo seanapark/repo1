@@ -78,7 +78,11 @@ input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px
 .enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
 .stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 .stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(5){animation-delay:.2s}.stagger>*:nth-child(n+6){animation-delay:.25s}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  /* 홈 아코디언의 열림·닫힘 전환은 시스템 설정과 관계없이 표시합니다. */
+  :not(.jo-method-panel) { transition: none !important; }
+}
 
 /* ===== 공통: 카드·버튼 테두리, 아코디언 여백 ===== */
 button,summary,input,textarea,select,.jn-cta,a[style*="border-radius"],li[style*="border-radius"],figure,figcaption,table,[style*="background: var(--bg)"][style*="border-radius"],[style*="background: var(--panel)"][style*="border-radius"],[style*="background: var(--panel-2)"][style*="border-radius"],[style*="background: var(--acc-soft)"][style*="border-radius"],.jn-panel{outline:1px solid var(--ink-a09);outline-offset:-1px}
@@ -192,55 +196,30 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   --home-bg: #fbfaf7;
   --home-line: #d9e0d8;
   --home-soft: #edf1eb;
-  --home-hero: #193c3b;
-  --home-hero-ink: #fcfaf3;
-  --home-hero-muted: #d8e7e2;
-  --home-hero-accent: #f3d9a8;
-  padding-top: clamp(16px, 3vw, 36px);
   background: var(--home-bg);
 }
 .jo-home *, .jo-home *::before { box-sizing: border-box; }
 .jo-shell { width: min(1056px, calc(100% - 64px)); margin-inline: auto; }
 .jo-hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(118px, 18vw, 194px);
-  align-items: end;
+  align-items: center;
   gap: clamp(24px, 5vw, 72px);
-  width: min(1160px, calc(100% - 48px));
-  overflow: clip;
-  padding: clamp(40px, 6.2vw, 82px) clamp(24px, 5vw, 64px);
-  border-radius: clamp(16px, 2.1vw, 26px);
-  background: var(--home-hero);
-  color: var(--home-hero-ink);
-}
-.jo-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -205px;
-  bottom: -350px;
-  width: 660px;
-  aspect-ratio: 1;
-  border: 1px solid #dcefe02b;
-  border-radius: 50%;
-  box-shadow: 0 0 0 26px #dcefe009, 0 0 0 56px #dcefe009;
-  pointer-events: none;
+  padding-block: clamp(44px, 7vw, 90px) clamp(32px, 5vw, 65px);
 }
 .jo-home h1 {
   color: inherit;
-  font-size: clamp(38px, 5.3vw, 72px);
+  font-size: clamp(38px, 5vw, 62px);
   font-weight: 800;
   line-height: 1.11;
   letter-spacing: -.064em;
   text-wrap: initial;
 }
-.jo-home h1 span { display: block; color: var(--home-hero-accent); }
+.jo-home h1 span { display: block; }
 .jo-hero-copy > p {
   max-width: 39em;
   margin-top: clamp(16px, 3vw, 25px);
-  color: var(--home-hero-muted);
+  color: var(--mute);
   font-size: 16px;
   line-height: 1.75;
 }
@@ -258,16 +237,14 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   font-weight: 700;
   line-height: 1.35;
 }
-.jo-hero .jo-action, .jo-hero .jo-action:hover { color: var(--home-hero); background: var(--home-hero-accent); }
+.jo-action, .jo-action:hover { color: var(--bg); background: var(--ink); }
 .jo-text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--acc-deep); font-size: 14px; font-weight: 700; }
 .jo-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.jo-hero .jo-text-link, .jo-hero .jo-text-link:hover { color: var(--home-hero-ink); }
-.jo-hero a:focus-visible { outline-color: var(--home-hero-accent) !important; }
 .jo-hero-copy > .jo-opening { margin-top: 15px; font-size: 13px; }
 .jo-portrait { justify-self: end; width: 100%; margin: 0; outline: 0; }
 .jo-portrait img { display: block; width: 100%; height: auto; border-radius: 11px; background: var(--panel); }
 .jo-portrait figcaption { display: grid; gap: 4px; padding-top: 10px; outline: 0; font-size: 15px; }
-.jo-portrait figcaption span { color: var(--home-hero-muted); font-size: 13px; }
+.jo-portrait figcaption span { color: var(--mute); font-size: 13px; }
 .jo-home-content { padding-bottom: clamp(46px, 8vw, 104px); }
 .jo-student {
   display: grid;
@@ -284,19 +261,17 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 .jo-shortcut, .jo-shortcut:hover { border-color: var(--home-line); background: #fff; color: var(--ink); }
 .jo-shortcut > span:last-child { color: var(--acc-deep); }
 .jo-method {
-  --method-question-width: clamp(132px, 23%, 208px);
-  --method-gap: clamp(14px, 3vw, 34px);
   margin-top: clamp(46px, 7vw, 88px);
 }
 .jo-home .jo-method h2, .jo-home .jo-notice h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; }
-.jo-home .jo-method h2 { margin-bottom: clamp(12px, 2vw, 22px); }
+.jo-method-intro { margin: 8px 0 clamp(17px, 3vw, 29px); color: var(--mute); font-size: 16px; line-height: 1.65; }
 .jo-method-item { border-top: 1px solid var(--home-line); }
 .jo-method-item:last-child { border-bottom: 1px solid var(--home-line); }
 .jo-method-toggle {
   display: grid;
-  grid-template-columns: minmax(0, var(--method-question-width)) minmax(0, 1fr) 24px;
+  grid-template-columns: minmax(0, 1fr) 24px;
   align-items: center;
-  gap: 5px var(--method-gap);
+  gap: 4px 16px;
   width: 100%;
   min-height: clamp(72px, 8vw, 104px);
   padding: clamp(14px, 2vw, 24px) 0;
@@ -308,10 +283,10 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   text-align: left;
   cursor: pointer;
 }
-.jo-method-question { color: var(--mute); font-size: 14px; line-height: 1.5; }
-.jo-method-toggle strong { font-size: clamp(18px, 2.6vw, 28px); line-height: 1.35; letter-spacing: -.04em; transition: color .18s ease; }
+.jo-method-stage { grid-column: 1; color: var(--mute); font-size: 13px; line-height: 1.5; }
+.jo-method-toggle strong { grid-column: 1; font-size: clamp(18px, 2.3vw, 24px); line-height: 1.35; letter-spacing: -.04em; transition: color .18s ease; }
 .jo-method-toggle:hover strong, .jo-method-item[data-open="true"] strong { color: var(--acc-deep); }
-.jo-method-icon { position: relative; width: 24px; height: 24px; color: var(--acc-deep); }
+.jo-method-icon { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 24px; height: 24px; color: var(--acc-deep); }
 .jo-method-icon::before, .jo-method-icon::after {
   content: "";
   position: absolute;
@@ -338,7 +313,6 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 .jo-method-answer { min-height: 0; overflow: hidden; }
 .jo-method-answer p {
   max-width: 45em;
-  margin: 0 0 0 calc(var(--method-question-width) + var(--method-gap));
   padding: 0 28px clamp(18px, 3vw, 32px) 0;
   color: var(--mute);
   font-size: 16px;
@@ -367,19 +341,13 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 }
 @media (max-width: 575px) {
   .jo-shell { width: calc(100% - 32px); }
-  .jo-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 23px; padding: 32px 20px; }
-  .jo-hero::before { right: -310px; bottom: -435px; }
+  .jo-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 23px; padding-block: 36px 26px; }
   .jo-portrait { display: grid; grid-template-columns: 49px minmax(0, 1fr); align-items: center; gap: 10px; }
   .jo-portrait img { aspect-ratio: 1; object-fit: cover; object-position: center 26%; }
   .jo-portrait figcaption { padding-top: 0; }
   .jo-student { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
   .jo-student h2 { grid-column: 1 / -1; }
   .jo-shortcut { padding-inline: 9px; font-size: 14px; }
-  .jo-method-toggle { grid-template-columns: minmax(0, 1fr) 24px; }
-  .jo-method-question { grid-column: 1; font-size: 13px; }
-  .jo-method-toggle strong { grid-column: 1; }
-  .jo-method-icon { grid-column: 2; grid-row: 1 / span 2; }
-  .jo-method-answer p { margin-left: 0; padding-right: 0; }
   .jo-notice { grid-template-columns: minmax(0, 1fr); }
   .jo-notice-heading { flex-direction: row; justify-content: space-between; align-items: baseline; }
 }

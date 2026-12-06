@@ -6,10 +6,10 @@
 <title>조경래 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 <script defer src="js/site.js?v=1"></script>
 <script defer src="js/runtime.js?v=1"></script>
-<script defer src="js/index.js?v=3"></script>
+<script defer src="js/index.js?v=4"></script>
 </head>
 <body class="p-index">
 <div id="app"></div>
@@ -41,11 +41,12 @@
     </nav>
 
     <section class="jo-method" aria-labelledby="home-method">
-      <h2 id="home-method">수업 철학과 방식</h2>
+      <h2 id="home-method">시험에서 다음 수업까지</h2>
+      <p class="jo-method-intro">수업이 끝나면 배운 내용을 확인하고, 부족한 유형은 다음 수업에서 다시 짚습니다.</p>
       <template data-sc="for" list="{{ methods }}" as="method" hint-placeholder-count="3">
         <div class="jo-method-item" data-open="{{ method.expanded }}">
           <button class="jo-method-toggle" type="button" id="home-method-button-{{ $index }}" aria-expanded="{{ method.expanded }}" aria-controls="home-method-panel-{{ $index }}" onClick="{{ method.toggle }}">
-            <span class="jo-method-question">{{ method.question }}</span>
+            <span class="jo-method-stage">{{ method.stage }}</span>
             <strong>{{ method.summary }}</strong>
             <span class="jo-method-icon" aria-hidden="true"></span>
           </button>
