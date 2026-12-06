@@ -251,9 +251,6 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   min-height: clamp(145px, 19vw, 206px);
   padding-block: clamp(20px, 4vw, 44px);
 }
-.jo-textbook { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 15px; }
-.jo-textbook > span { color: var(--mute); font-size: 13px; font-weight: 600; }
-.jo-textbook > strong { color: var(--acc-deep); font: italic 500 clamp(26px, 3vw, 38px)/1 Georgia, serif; letter-spacing: -.03em; }
 .jo-home .jo-philosophy p { max-width: 33em; font-size: clamp(18px, 2.1vw, 24px); font-weight: 600; line-height: 1.7; }
 .jo-home h1 {
   color: inherit;
