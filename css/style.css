@@ -201,12 +201,26 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 .jo-home *, .jo-home *::before { box-sizing: border-box; }
 .jo-shell { width: min(1056px, calc(100% - 64px)); margin-inline: auto; }
 .jo-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(118px, 18vw, 194px);
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-  padding-block: clamp(44px, 7vw, 90px) clamp(32px, 5vw, 65px);
+  padding-block: clamp(44px, 7vw, 90px) clamp(24px, 4vw, 52px);
 }
+.jo-hero-profile {
+  display: grid;
+  grid-template-columns: clamp(150px, 23vw, 270px) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 64px);
+  margin-top: clamp(28px, 6vw, 64px);
+}
+.jo-hero-info { display: flex; min-width: 0; flex-direction: column; }
+.jo-philosophy {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  min-height: clamp(145px, 19vw, 206px);
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: 10px;
+  background: #181818;
+  color: #fff;
+}
+.jo-home .jo-philosophy p { font-size: clamp(19px, 2.4vw, 29px); font-weight: 700; line-height: 1.4; }
 .jo-home h1 {
   color: inherit;
   font-size: clamp(38px, 5vw, 62px);
@@ -217,13 +231,13 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 }
 .jo-home h1 span { display: block; }
 .jo-hero-copy > p {
-  max-width: 39em;
+  max-width: 57em;
   margin-top: clamp(16px, 3vw, 25px);
   color: var(--mute);
   font-size: 16px;
   line-height: 1.75;
 }
-.jo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 20px; margin-top: 24px; }
+.jo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: clamp(15px, 2vw, 24px); }
 .jo-action, .jo-shortcut {
   display: inline-flex;
   align-items: center;
@@ -237,14 +251,16 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   font-weight: 700;
   line-height: 1.35;
 }
+.jo-action { gap: 13px; min-height: 54px; padding: 12px clamp(14px, 2vw, 22px); font-size: 16px; }
 .jo-action, .jo-action:hover { color: var(--bg); background: var(--ink); }
+.jo-action-secondary, .jo-action-secondary:hover { border-color: var(--home-line); color: var(--acc-deep); background: var(--bg); }
 .jo-text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--acc-deep); font-size: 14px; font-weight: 700; }
 .jo-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.jo-hero-copy > .jo-opening { margin-top: 15px; font-size: 13px; }
-.jo-portrait { justify-self: end; width: 100%; margin: 0; outline: 0; }
+.jo-opening { margin-top: 14px; color: var(--mute); font-size: 14px; line-height: 1.6; }
+.jo-portrait { width: 100%; margin: 0; outline: 0; }
 .jo-portrait img { display: block; width: 100%; height: auto; border-radius: 11px; background: var(--panel); }
-.jo-portrait figcaption { display: grid; gap: 4px; padding-top: 10px; outline: 0; font-size: 15px; }
-.jo-portrait figcaption span { color: var(--mute); font-size: 13px; }
+.jo-portrait figcaption { display: grid; gap: 4px; padding-top: 12px; outline: 0; font-size: 17px; }
+.jo-portrait figcaption span { color: var(--mute); font-size: 14px; }
 .jo-home-content { padding-bottom: clamp(46px, 8vw, 104px); }
 .jo-student {
   display: grid;
@@ -337,14 +353,17 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   .jo-home h1 { font-size: clamp(29px, 5.8vw, 52px) !important; }
   .jo-home .jo-student h2 { font-size: 16px !important; }
   .jo-home .jo-method h2, .jo-home .jo-notice h2 { font-size: clamp(22px, 4vw, 27px) !important; }
-  .jo-hero-copy > .jo-opening { font-size: 13px !important; }
+  .jo-home .jo-philosophy p { font-size: clamp(19px, 2.8vw, 24px) !important; }
 }
 @media (max-width: 575px) {
   .jo-shell { width: calc(100% - 32px); }
-  .jo-hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 23px; padding-block: 36px 26px; }
-  .jo-portrait { display: grid; grid-template-columns: 49px minmax(0, 1fr); align-items: center; gap: 10px; }
-  .jo-portrait img { aspect-ratio: 1; object-fit: cover; object-position: center 26%; }
+  .jo-hero { padding-block: 36px 26px; }
+  .jo-hero-profile { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .jo-portrait { display: grid; grid-template-columns: clamp(96px, 28vw, 135px) minmax(0, 1fr); align-items: center; gap: 14px; }
   .jo-portrait figcaption { padding-top: 0; }
+  .jo-philosophy { min-height: 128px; }
+  .jo-actions { gap: 8px; }
+  .jo-action { justify-content: center; gap: 7px; min-height: 52px; padding-inline: 10px; font-size: 15px; }
   .jo-student { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
   .jo-student h2 { grid-column: 1 / -1; }
   .jo-shortcut { padding-inline: 9px; font-size: 14px; }
