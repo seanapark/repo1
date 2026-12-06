@@ -1,42 +1,43 @@
 /*
   조경래 수학 — 스타일
   색: 아래 :root 변수만 바꾸면 사이트 전체에 적용됩니다.
-    ink(글자 검정) · bg(흰 배경) · acc(포인트 녹색, 버튼·링크) · warn(주의 주황, 마감·오류 표시)
+    ink(글자 검정) · bg(흰 배경) · acc(포인트 남색, 버튼·링크) · warn(주의 주황, 마감·오류 표시)
     -a숫자 변수는 같은 색의 투명도 버전입니다 (예: ink-a09 = 글자색 9%, 카드 테두리).
   글꼴: Inter + Noto Sans KR (구글 폰트, html 파일 <head>에서 불러옴)
-  규칙: 녹색(acc)은 버튼·링크·선택 표시에만 씁니다. 회색 단계(mute, faint)는 보조 글자용입니다.
-  이 파일이나 js 파일을 고치면 모든 html 파일의 ?v= 숫자를 하나 올려 주세요.
+  규칙: 남색(acc)은 버튼·링크·선택 표시에만 씁니다. 회색 단계(mute, faint)는 보조 글자용입니다.
+  CSS를 고치면 모든 HTML의 스타일시트 ?v= 숫자를 올려 주세요.
 */
 
 :root {
-  --ink: #172521;
+  --ink: #23283A;
   --ink-3: #16161A;
   --ink-4: #1F1F26;
   --ink-5: #2E2E35;
   --ink-6: #3F3F46;
-  --mute: #51625C;
+  --mute: #555B69;
   --mute-2: #8A8A93;
   --mute-3: #9A9AA3;
   --faint: #A1A1AA;
   --slate: #A9B2BC;
   --bg: #FFFFFF;
-  --panel: #EFF4F0;
-  --panel-2: #F5F7F3;
-  --panel-3: #EAF0EB;
-  --line: #ECECEF;
-  --line-2: #E2E2E6;
-  --line-3: #DDDDE3;
-  --line-4: #D4D4D8;
-  --acc: #176451;
-  --acc-dark: #11503F;
-  --acc-deep: #164C3E;
-  --acc-night: #203E36;
-  --acc-light: #78A993;
-  --acc-light-2: #BBD9C9;
-  --acc-soft-2: #D7EAE0;
-  --acc-soft-3: #E2F0E8;
-  --acc-soft-4: #E9F4ED;
-  --acc-soft: #EDF6EF;
+  --paper: #FAF8F2;
+  --panel: #F0EDE6;
+  --panel-2: #F6F3EC;
+  --panel-3: #EBE7DF;
+  --line: #E9E5DD;
+  --line-2: #DDD8CF;
+  --line-3: #D7D2C9;
+  --line-4: #CBC5BC;
+  --acc: #414F86;
+  --acc-dark: #333F70;
+  --acc-deep: #303B67;
+  --acc-night: #282F4B;
+  --acc-light: #8895C8;
+  --acc-light-2: #C2C9E6;
+  --acc-soft-2: #DBDFF1;
+  --acc-soft-3: #E5E9F6;
+  --acc-soft-4: #EEF0F8;
+  --acc-soft: #F0F1F9;
   --warn: #C2410C;
   --warn-dark: #B4441C;
   --warn-dark-2: #B3361B;
@@ -44,13 +45,13 @@
   --warn-soft: #FFEDE8;
   --warn-soft-2: #FFF1E8;
   --black: #000000;
-  --ink-a08: rgba(23,37,33,0.08);
-  --ink-a09: rgba(23,37,33,0.09);
-  --ink-a12: rgba(23,37,33,0.12);
-  --ink-a18: rgba(23,37,33,0.18);
-  --ink-a55: rgba(23,37,33,0.55);
-  --ink-a72: rgba(23,37,33,0.72);
-  --ink-a75: rgba(23,37,33,0.75);
+  --ink-a08: rgba(35,40,58,0.08);
+  --ink-a09: rgba(35,40,58,0.09);
+  --ink-a12: rgba(35,40,58,0.12);
+  --ink-a18: rgba(35,40,58,0.18);
+  --ink-a55: rgba(35,40,58,0.55);
+  --ink-a72: rgba(35,40,58,0.72);
+  --ink-a75: rgba(35,40,58,0.75);
   --black-a25: rgba(0,0,0,0.25);
   --black-a40: rgba(0,0,0,0.4);
   --white-a12: rgba(255,255,255,0.12);
@@ -59,11 +60,11 @@
   --white-a85: rgba(255,255,255,0.85);
   --white-a92: rgba(255,255,255,0.92);
   --white-a94: rgba(255,255,255,0.94);
-  --acc-a32: rgba(23,100,81,0.32);
+  --acc-a32: rgba(65,79,134,0.32);
 }
 
 /* ===== 기본: 글자, 링크, 입력칸, 등장 애니메이션 ===== */
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3{text-wrap:balance;margin:0;font-family:Inter,"Noto Sans KR",sans-serif;letter-spacing:-0.035em}
 p{text-wrap:pretty;margin:0}
 a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc-dark)}
@@ -98,7 +99,7 @@ li[style*="border-radius: 20px"][style*="background: var(--ink)"]{box-shadow:ins
 
 /* ----- 상단 메뉴 ----- */
 .jn{
-position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
 .jn-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:10px 24px;display:flex;align-items:center;gap:12px}
 .jn-logo{font-weight:800;font-size:17px;letter-spacing:-0.03em;color:var(--ink);margin-right:auto}
 .jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
@@ -193,10 +194,9 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 
 /* 홈 */
 .jo-home {
-  --home-bg: #fbfaf7;
-  --home-line: #d9e0d8;
-  --home-soft: #edf1eb;
-  background: var(--home-bg);
+  --home-line: var(--line-2);
+  --home-soft: var(--panel);
+  background: var(--paper);
 }
 .jo-home *, .jo-home *::before { box-sizing: border-box; }
 .jo-shell { width: min(1056px, calc(100% - 64px)); margin-inline: auto; }
@@ -209,8 +209,18 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   gap: clamp(22px, 5vw, 64px);
   margin-top: clamp(28px, 6vw, 64px);
 }
-.jo-hero-info { display: flex; min-width: 0; flex-direction: column; justify-content: center; }
-.jo-home .jo-philosophy { font-size: clamp(18px, 2.15vw, 24px); font-weight: 600; line-height: 1.5; }
+.jo-hero-info { display: flex; min-width: 0; flex-direction: column; }
+.jo-philosophy {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  min-height: clamp(145px, 19vw, 206px);
+  padding-block: clamp(20px, 4vw, 44px);
+}
+.jo-textbook { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 15px; }
+.jo-textbook > span { color: var(--mute); font-size: 13px; font-weight: 600; }
+.jo-textbook > strong { color: var(--acc-deep); font: italic 500 clamp(26px, 3vw, 38px)/1 Georgia, serif; letter-spacing: -.03em; }
+.jo-home .jo-philosophy p { max-width: 33em; font-size: clamp(18px, 2.1vw, 24px); font-weight: 600; line-height: 1.7; }
 .jo-home h1 {
   color: inherit;
   font-size: clamp(38px, 5vw, 62px);
@@ -242,7 +252,7 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   line-height: 1.35;
 }
 .jo-action { gap: 13px; min-height: 54px; padding: 12px clamp(14px, 2vw, 22px); font-size: 16px; }
-.jo-action, .jo-action:hover { color: var(--bg); background: var(--ink); }
+.jo-action, .jo-action:hover { color: var(--bg); background: var(--acc); }
 .jo-action-secondary, .jo-action-secondary:hover { border-color: var(--home-line); color: var(--acc-deep); background: var(--bg); }
 .jo-text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--acc-deep); font-size: 14px; font-weight: 700; }
 .jo-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -343,7 +353,7 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   .jo-home h1 { font-size: clamp(29px, 5.8vw, 52px) !important; }
   .jo-home .jo-student h2 { font-size: 16px !important; }
   .jo-home .jo-method h2, .jo-home .jo-notice h2 { font-size: clamp(22px, 4vw, 27px) !important; }
-  .jo-home .jo-philosophy { font-size: clamp(18px, 2.8vw, 21px) !important; }
+  .jo-home .jo-philosophy p { font-size: clamp(17px, 2.4vw, 21px) !important; }
 }
 @media (max-width: 575px) {
   .jo-shell { width: calc(100% - 32px); }
@@ -351,6 +361,7 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   .jo-hero-profile { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .jo-portrait { display: grid; grid-template-columns: clamp(96px, 28vw, 135px) minmax(0, 1fr); align-items: center; gap: 14px; }
   .jo-portrait figcaption { padding-top: 0; }
+  .jo-philosophy { min-height: 128px; padding: 12px 0; }
   .jo-actions { gap: 8px; }
   .jo-action { justify-content: center; gap: 7px; min-height: 52px; padding-inline: 10px; font-size: 15px; }
   .jo-student { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
