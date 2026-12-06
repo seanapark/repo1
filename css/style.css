@@ -170,7 +170,7 @@ position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,t
 
 /* 공통 버튼과 메뉴의 상호작용 */
 a[style*="background: var(--acc)"][style*="border-radius"] { display: inline-block; }
-:where(.jn-cta, .jn-right button, .jn-m summary, .jo-action, .jo-shortcut),
+:where(.jn-cta, .jn-right button, .jn-m summary, .jo-action, .jo-shortcut, .jo-class-card),
 a[style*="background: var(--acc)"][style*="border-radius"],
 button[style*="background: var(--acc)"]:not(:disabled) {
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, border-color .18s ease;
@@ -185,7 +185,7 @@ button[style*="background: var(--acc)"]:not(:disabled) {
     box-shadow: 0 6px 14px var(--ink-a12);
     filter: brightness(.96);
   }
-  .jo-shortcut:hover {
+  .jo-shortcut:hover, .jo-class-card:hover {
     transform: translateY(-3px);
     border-color: var(--acc-light);
     box-shadow: 0 5px 13px var(--ink-a08);
@@ -206,10 +206,25 @@ button[style*="background: var(--acc)"]:not(:disabled) {
 .jo-hero-profile {
   display: grid;
   grid-template-columns: clamp(150px, 23vw, 270px) minmax(0, 1fr);
-  gap: clamp(22px, 5vw, 64px);
+  gap: 14px clamp(22px, 5vw, 64px);
   margin-top: clamp(28px, 6vw, 64px);
 }
-.jo-hero-info { display: flex; min-width: 0; flex-direction: column; }
+.jo-hero-info, .jo-hero-cta { display: flex; min-width: 0; flex-direction: column; }
+.jo-hero-cta { flex: 1; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 576px) {
+    .jo-hero-profile > :is(.jo-portrait, .jo-hero-info) {
+      display: grid;
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+    }
+    .jo-hero-profile > .jo-portrait { grid-column: 1; }
+    .jo-hero-profile > .jo-hero-info { grid-column: 2; }
+    .jo-hero-profile .jo-portrait img { align-self: end; }
+    .jo-hero-profile .jo-portrait figcaption { padding-top: 0; }
+    .jo-hero-profile .jo-opening { margin-top: 0; }
+  }
+}
 .jo-philosophy {
   display: grid;
   align-content: center;
@@ -268,14 +283,39 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   align-items: center;
   gap: 12px;
   margin-top: clamp(26px, 4vw, 48px);
-  padding: 14px 16px;
+  padding: clamp(18px, 2.6vw, 28px) clamp(16px, 2.5vw, 28px);
   border: 1px solid var(--home-line);
   border-radius: 11px;
   background: var(--home-soft);
 }
 .jo-home .jo-student h2 { margin-inline: 4px; font-size: 16px; line-height: 1.35; }
+.jo-shortcut { min-height: 60px; }
 .jo-shortcut, .jo-shortcut:hover { border-color: var(--home-line); background: #fff; color: var(--ink); }
 .jo-shortcut > span:last-child { color: var(--acc-deep); }
+.jo-class-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: clamp(16px, 2.5vw, 28px);
+}
+.jo-class-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  min-height: 184px;
+  padding: clamp(18px, 3vw, 29px);
+  border: 1px solid var(--home-line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.jo-class-card:hover { color: var(--ink); }
+.jo-card-label { color: var(--acc-deep); font-size: 14px; font-weight: 700; }
+.jo-class-card strong { font-size: clamp(20px, 2.35vw, 27px); line-height: 1.25; letter-spacing: -.04em; }
+.jo-card-description { color: var(--mute); font-size: 15px; line-height: 1.65; }
+.jo-card-arrow { justify-self: end; color: var(--acc-deep); font-size: 22px; line-height: 1; }
+
+
 .jo-method {
   margin-top: clamp(46px, 7vw, 88px);
 }
@@ -364,14 +404,15 @@ button[style*="background: var(--acc)"]:not(:disabled) {
   .jo-philosophy { min-height: 128px; padding: 12px 0; }
   .jo-actions { gap: 8px; }
   .jo-action { justify-content: center; gap: 7px; min-height: 52px; padding-inline: 10px; font-size: 15px; }
-  .jo-student { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
+  .jo-student { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 12px; }
   .jo-student h2 { grid-column: 1 / -1; }
-  .jo-shortcut { padding-inline: 9px; font-size: 14px; }
+  .jo-shortcut { min-height: 54px; padding-inline: 9px; font-size: 14px; }
+  .jo-class-links { grid-template-columns: minmax(0, 1fr); }
   .jo-notice { grid-template-columns: minmax(0, 1fr); }
   .jo-notice-heading { flex-direction: row; justify-content: space-between; align-items: baseline; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jn-cta:hover, .jn-right button:hover, .jn-m summary:hover, .jo-action:hover, .jo-shortcut:hover,
+  .jn-cta:hover, .jn-right button:hover, .jn-m summary:hover, .jo-action:hover, .jo-shortcut:hover, .jo-class-card:hover,
   a[style*="background: var(--acc)"][style*="border-radius"]:hover,
   button[style*="background: var(--acc)"]:hover { transform: none; }
 }
